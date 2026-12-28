@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Case Information</title><link rel="stylesheet" href="frame.css"></head>
+<body><form id="form1" method="get" action="frame-caseinfo.html"><input type="hidden" name="mode" id="mode">
+<div class="page">
+ <div class="meta"><div><b>Status</b>Started</div><div><b>Shared From</b>&nbsp;</div><div><b>Shared To</b>&nbsp;</div><div><b>Date Modified</b><span id="today"></span></div></div>
+ <h3>Proposed Insured</h3>
+ <div class="row">
+  <div class="f"><label for="txtFirstName">First Name</label><input type="text" id="txtFirstName" name="txtFirstName"></div>
+  <div class="f"><label for="txtLastName">Last Name</label><input type="text" id="txtLastName" name="txtLastName"></div>
+ </div>
+ <div class="row" style="margin-top:10px">
+  <div class="f" style="flex:0 0 160px"><label>Date of Birth</label><input type="text" class="mask" name="dob" placeholder="MM / DD / YYYY"></div>
+  <div class="f" style="flex:0 0 120px"><label for="txtAge">Age</label><input type="text" id="txtAge" name="age"></div>
+  <div class="f" style="flex:0 0 180px"><label for="ddlGender">Gender</label><select id="ddlGender" name="gender"><option value="">Please select...</option><option>Male</option><option>Female</option></select></div>
+ </div>
+ <h3>Case Description</h3>
+ <input type="text" name="desc" style="width:100%"><div style="font-size:11px;margin-top:3px">(Examples: $500,000.00, Kid's Policy, Business Policy, etc)</div>
+ <h3>Carrier and Product</h3>
+ <div class="row" style="align-items:flex-end">
+  <div class="f"><label for="ddlState">State:</label><select id="ddlState" name="state"></select></div>
+  <div class="f"><label for="ddlProductType">Product Type</label><select id="ddlProductType" name="ptype" class="req"><option value="">Please select...</option><option>Critical Illness</option><option>Accidental Death</option><option>Term Life</option><option>Universal Life</option><option>Whole Life</option><option>Indexed Universal Life</option></select></div>
+  <div class="f"><input type="submit" class="btn" id="btnFindAvailableProducts" name="find" value="Find Available Products" disabled></div>
+ </div>
+ <div style="margin-top:14px"><b>Product</b><ul id="hint"><li>Please choose State and Product Type above and click "Find Available Products"</li></ul></div>
+ <div id="results"></div>
+ <div style="height:40px"></div>
+</div></form>
+<script src="autoheight.js"></script>
+<script src="caseinfo.js"></script></body></html>
