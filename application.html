@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Existing Case - Producer Information - Contoso Life e-App sandbox</title><link rel="stylesheet" href="shell.css"></head>
+<body><div class="banner">Test fixture (fictional). Form content below is rendered inside iframe#CossScreenFrame.</div>
+<div class="top"><div class="brand">CONTOSO LIFE <small>e-App sandbox</small></div><nav><a href="#">My Cases</a><a href="#">Need Assistance?</a><a href="#">Welcome Test Agent</a></nav></div>
+<div class="casebar"><span id="who"></span><span><button>Case Notes</button> <button>Save</button> <button>View Forms</button></span></div>
+<div class="tabs"><a href="#">Case Information</a><a class="on" href="#">Application</a></div>
+<div class="framewrap"><iframe id="CossScreenFrame" name="CossScreenFrame" title="Application form"></iframe></div>
+<script>
+ var q=new URLSearchParams(location.search), m=q.get('mode')||'grow', f=document.getElementById('CossScreenFrame');
+ document.getElementById('who').textContent=(q.get('last')||'Insured')+', '+(q.get('first')||'')+' — '+(q.get('product')||'');
+ if(m==='scroll'){ f.style.height=(window.innerHeight-190)+'px'; } else { f.setAttribute('scrolling','no'); f.style.height='900px'; }
+ f.src='frame-producer.html?mode='+m;
+</script></body></html>
