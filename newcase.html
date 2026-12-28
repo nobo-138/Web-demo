@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Start New Case - Contoso Life e-App sandbox</title><link rel="stylesheet" href="shell.css"></head>
+<body><div class="banner">Test fixture (fictional). Form content below is rendered inside iframe#CossScreenFrame.</div>
+<div class="top"><div class="brand">CONTOSO LIFE <small>e-App sandbox</small></div><nav><a href="#">My Cases</a><a href="#">Need Assistance?</a><a href="#">Welcome Test Agent</a></nav></div>
+<div class="casebar"><span style="font-size:14px">Start New Case</span><select><option>Case Actions</option></select></div>
+<div class="tabs"><a class="on" href="#">Case Information</a></div>
+<div class="framewrap"><iframe id="CossScreenFrame" name="CossScreenFrame" title="Case Information form"></iframe></div>
+<div class="foot">CONTOSO LIFE · fixture</div>
+<script>
+ var m=new URLSearchParams(location.search).get('mode')||'grow';
+ var f=document.getElementById('CossScreenFrame');
+ if(m==='scroll'){ f.style.height=(window.innerHeight-170)+'px'; f.setAttribute('scrolling','yes'); }
+ else { f.setAttribute('scrolling','no'); f.style.height='900px'; }
+ f.src='frame-caseinfo.html'+(m?('?mode='+m):'');
+</script></body></html>
