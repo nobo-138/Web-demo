@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Producer Information</title><link rel="stylesheet" href="frame.css"></head>
+<body><div class="page">
+ <h2 style="font-weight:normal">Producer Information</h2>
+ <div class="note">NOTE: If Insured and Owner are different, both parties will need to be present for Voice Signature.</div>
+ <p class="red">NOTE: Read the following to the Owner:</p>
+ <p class="red">I am required to obtain your consent for the delivery of electronic documents to you by email, web, text or similar means. You may withdraw your consent at any time. (Fixture text.)</p>
+ <b>Do I have your consent to provide you with the documents electronically?</b>
+ <div><label><input type="radio" name="consent" value="Yes"> Yes</label> <label><input type="radio" name="consent" value="No"> No</label></div>
+ <h3>Producer Lookup</h3>
+ <div class="f" style="max-width:300px"><label for="AGENT_LookupLastName">Last Name</label><input type="text" id="AGENT_LookupLastName"></div>
+ <div class="row" style="max-width:480px;margin-top:10px">
+  <div class="f"><label for="AGENT_DOB">Date of Birth</label><input type="text" id="AGENT_DOB" class="mask-control" placeholder="MM/DD/YYYY" style="background:#fff8a8"></div>
+  <div class="f"><label for="AGENT_SSN4">Last 4 digits of SSN</label><input type="text" id="AGENT_SSN4" class="mask-control" maxlength="4" style="background:#fff8a8"></div>
+ </div>
+ <div style="margin-top:12px"><button id="Search" class="btn" style="width:300px" disabled>Search</button></div>
+ <div id="out"></div><div style="height:40px"></div>
+</div>
+<script src="autoheight.js"></script>
+<script src="producer.js"></script></body></html>
