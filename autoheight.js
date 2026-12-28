@@ -1,9 +1,2 @@
-// Inner frame helper: in "grow" mode the outer page scrolls and the iframe is resized to its content
-// (like the customer's app); in "scroll" mode the iframe has a fixed height and scrolls inside.
-(function(){
-  function mode(){ try{ return new URLSearchParams(window.top.location.search).get('mode')||'grow'; }catch(e){ return 'grow'; } }
-  function fit(){ var f=window.frameElement; if(!f||mode()!=='grow') return; f.style.height=(document.documentElement.scrollHeight+4)+'px'; }
-  window.addEventListener('load',fit); window.addEventListener('resize',fit);
-  new MutationObserver(fit).observe(document.documentElement,{subtree:true,childList:true,attributes:true});
-  window.__fitFrame=fit;
-})();
+// "grow" mode: size the iframe to its content once per real content change. "scroll" mode: leave it alone.
+(function(){ var last=0; function fit(){ var f=window.frameElement; if(!f) return; var m='grow'; try{ m=new URLSearchParams(window.top.location.search).get('mode')||'grow'; }catch(e){} if(m!=='grow') return; var h=Math.ceil(document.body.offsetHeight); if(h===last) return; last=h; f.style.height=h+'px'; } window.addEventListener('load',fit); new MutationObserver(fit).observe(document.body,{subtree:true,childList:true}); window.__fitFrame=fit; })();
